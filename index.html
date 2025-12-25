@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Ti 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+      z-index: 2;
+    }
+
+    button, a.spotify-btn {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #1DB954;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    button:hover, a.spotify-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .open-btn {
+      background: #ff5e8e;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      animation: typing 3s steps(60, end);
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid pink;
+      width: 100%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff5e8e;
+      font-size: 20px;
+      animation: float 6s infinite ease-in;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h2>💌 Para ti</h2>
+    <p>Presiona para abrir la carta</p>
+    <button class="open-btn" onclick="openLetter()">Abrir carta 💖</button>
+  </div>
+
+  <div class="card hidden" id="letter">
+    <p class="message">
+      Aprecio los momentos que paso a tu lado.
+    </p>
+    <p style="margin-top:15px;">
+      Ya sé que no te lo he dicho ni te lo he pedido antes, pero hoy quiero preguntarte algo muy especial,
+    </p>
+    <p style="font-weight:bold; color:#ff5e8e;">
+      Daniela Saraí Reyes Rivera.
+    </p>
+    <h3 style="color:#ff5e8e;">¿Quieres ser mi novia? 💕</h3>
+
+    <!-- Botón Spotify -->
+    <a
+      class="spotify-btn"
+      href="https://open.spotify.com/search/Ojitos%20de%20Miel%20Tercer%20Elemento"
+      target="_blank">
+      🎵 Escuchar nuestra canción en Spotify
+    </a>
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById("card").classList.add("hidden");
+      document.getElementById("letter").classList.remove("hidden");
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 400);
+  </script>
+
+</body>
+</html>
